@@ -106,18 +106,21 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 # dynamic-charts
 
-Reusable React wrapper that augments any AgGridReact instance with a chart toolbar and a modal to build ECharts visualizations from grid data/selection.
+Reusable React component that lets users configure and render ECharts-based visualizations from plain JavaScript data.
+
+- Input: `data` (array of objects) and optional `columns` (array of strings)
+- UI: A simple "Create Chart" flow with a settings modal
+- Output: Renders any number of charts below the control bar
 
 ## Installation
 
 ```bash
 npm install dynamic-charts
 # peer deps (expected to exist in the host app)
-npm install ag-grid-community ag-grid-react echarts echarts-for-react @mui/material @mui/icons-material @emotion/react @emotion/styled react react-dom
+npm install echarts echarts-for-react @mui/material @mui/icons-material @emotion/react @emotion/styled react react-dom
 ```
 
 Recommended versions:
-- ag-grid-community/ag-grid-react: ^31.x
 - echarts: ^5.x
 - echarts-for-react: ^3.x
 - @mui/material: ^6.x
@@ -125,92 +128,54 @@ Recommended versions:
 ## Usage
 
 ```tsx
-import React, { useMemo } from 'react';
+import React from 'react';
 import { DynamicCharts } from 'dynamic-charts';
-import { AgGridReact } from 'ag-grid-react';
 
-const MyPage = ({ rowData }) => {
-  const columnDefs = useMemo(() => Object.keys(rowData[0] || {}).map(f => ({ field: f })), [rowData]);
+const data = [
+  { id: 10, name: 'abc', value: 12, category: 'A', date: '2024-01-01' },
+  { id: 11, name: 'xyz', value: 18, category: 'B', date: '2024-01-02' },
+];
 
+export default function Page() {
   return (
     <div style={{ height: '100vh' }}>
-      <DynamicCharts>
-        <AgGridReact
-          rowData={rowData}
-          columnDefs={columnDefs}
-          rowSelection="multiple"
-          pagination
-          paginationPageSize={100}
-        />
-      </DynamicCharts>
+      <DynamicCharts data={data} />
     </div>
   );
-};
+}
 ```
 
-- Click the toolbar button to open the chart menu.
-- Select a chart type; configure fields in the modal.
-- Create as many charts as you like; they render below the grid.
+Optionally specify columns (if you want to limit or order fields):
+```tsx
+<DynamicCharts data={data} columns={["name","value","category","date"]} />
+```
 
 ## API
 
 ```ts
 <DynamicCharts
-  // children: ReactElement (AgGridReact)
-  chartTypes?: ("bar"|"line"|"pie"|"scatter"|"candlestick"|"radar"|"heatmap"|"treemap")[];
-  onChartCreate?: (config: ChartConfig) => void;
+  data: Array<Record<string, any>>
+  columns?: string[]
+  onChartCreate?: (config: ChartConfig) => void
 />
 ```
 
 Notes:
-- DynamicCharts inspects the wrapped AgGridReact via `onGridReady` and uses GridApi methods to extract rows/columns.
-- Selection-aware: if rows are selected, charts can be created from selection.
+- If `columns` is not provided, the component infers fields from the first object in `data`.
+- Multiple charts can be created; each chart can be closed individually.
 
 ## Build and Publish
 
-Update `package.json` fields for a library:
-- name: "dynamic-charts"
-- version: "0.1.0"
-- private: false
-- main/module/types
-- peerDependencies for ag-grid, echarts, react, mui
-- exports: "./dist/index.js"
+The repo is set up with tsup for bundling ESM + CJS and generating types.
 
-Build with your bundler of choice (Rollup or TS build). For CRA, consider `tsup` or `rollup` in a separate package.
-
-Example with tsup:
 ```bash
-npm install -D tsup
-```
-
-`tsup.config.ts` (example):
-```ts
-import { defineConfig } from 'tsup'
-export default defineConfig({
-  entry: ['src/index.ts'],
-  format: ['esm','cjs'],
-  dts: true,
-  external: [
-    'react','react-dom','ag-grid-react','ag-grid-community','echarts','echarts-for-react','@mui/material','@mui/icons-material','@emotion/react','@emotion/styled'
-  ],
-  sourcemap: true,
-  clean: true,
-  treeshake: true,
-})
-```
-
-Then:
-```bash
-npm run build # tsup build
+npm run build
 npm publish --access public
 ```
 
-## Peer Dependencies
-
-The library expects these to be provided by the host app:
+Peer dependencies expected from host app:
 - react, react-dom
-- ag-grid-community, ag-grid-react
 - echarts, echarts-for-react
 - @mui/material, @mui/icons-material, @emotion/react, @emotion/styled
 
-No drag-and-drop dependency required.
+No ag-grid or drag-and-drop dependency required.
