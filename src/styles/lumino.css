@@ -1,0 +1,233 @@
+/* Lumino Widget styles - based on JupyterLab's style */
+
+/* Basic layout styles */
+.lm-Widget {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.lm-Widget.lm-mod-hidden {
+  display: none !important;
+}
+
+/* DockPanel styles */
+.lm-DockPanel {
+  z-index: 0;
+  background: var(--jp-layout-color0, #0a0b14);
+}
+
+.lm-DockPanel-widget {
+  z-index: 0;
+}
+
+.lm-DockPanel-tabBar {
+  z-index: 1;
+}
+
+.lm-DockPanel-handle {
+  z-index: 2;
+}
+
+.lm-DockPanel-handle.lm-mod-hidden {
+  display: none !important;
+}
+
+.lm-DockPanel-handle:after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: '';
+}
+
+.lm-DockPanel-handle[data-orientation='horizontal'] {
+  cursor: ew-resize;
+}
+
+.lm-DockPanel-handle[data-orientation='vertical'] {
+  cursor: ns-resize;
+}
+
+.lm-DockPanel-handle[data-orientation='horizontal']:after {
+  left: 50%;
+  min-width: 8px;
+  transform: translateX(-50%);
+}
+
+.lm-DockPanel-handle[data-orientation='vertical']:after {
+  top: 50%;
+  min-height: 8px;
+  transform: translateY(-50%);
+}
+
+.lm-DockPanel-overlay {
+  z-index: 3;
+  background: rgba(25, 118, 210, 0.2);
+  border: 1px dashed #1976d2;
+  pointer-events: none;
+}
+
+/* TabBar styles */
+.lm-TabBar {
+  display: flex;
+  background: var(--jp-layout-color1, #1e1e2f);
+}
+
+.lm-TabBar-content {
+  display: flex;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  overflow-x: auto;
+}
+
+.lm-TabBar-footer,
+.lm-TabBar-header {
+  flex: 0 0 auto;
+}
+
+.lm-TabBar-tab {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--jp-ui-font-color1, #ffffff);
+  background: var(--jp-layout-color2, #1e1e2f);
+  padding: 8px 12px;
+  border: 1px solid var(--jp-border-color1, rgba(255, 255, 255, 0.2));
+  border-bottom: none;
+  margin-right: 2px;
+  user-select: none;
+  transition: background-color 0.1s ease;
+  cursor: pointer;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.lm-TabBar-tab:hover:not(.lm-mod-current) {
+  background: var(--jp-layout-color1, #1e1e2f);
+}
+
+.lm-TabBar-tab:first-child {
+  margin-left: 0;
+}
+
+.lm-TabBar-tab.lm-mod-current {
+  color: var(--jp-ui-font-color0, #ffffff);
+  background: var(--jp-layout-color0, #0a0b14);
+  border-top: 2px solid #1976d2;
+}
+
+.lm-TabBar.lm-mod-dragging .lm-TabBar-tab.lm-mod-drag-image {
+  opacity: 0.8;
+  background: var(--jp-layout-color3, #1e1e2f);
+  border: 1px solid var(--jp-border-color2, rgba(255, 255, 255, 0.5));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.lm-TabBar-tabIcon,
+.lm-TabBar-tabCloseIcon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.lm-TabBar-tabIcon.lm-mod-hidden,
+.lm-TabBar-tabCloseIcon.lm-mod-hidden {
+  display: none;
+}
+
+.lm-TabBar-tabLabel {
+  display: inline-block;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.lm-TabBar-tabLabel.lm-mod-hidden {
+  display: none;
+}
+
+.lm-TabBar-tabCloseIcon:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+/* SplitPanel styles */
+.lm-SplitPanel-handle {
+  background-color: var(--jp-border-color2, rgba(255, 255, 255, 0.5));
+}
+
+.lm-SplitPanel-handle[data-orientation='horizontal'] {
+  width: 4px;
+  cursor: ew-resize;
+}
+
+.lm-SplitPanel-handle[data-orientation='vertical'] {
+  height: 4px;
+  cursor: ns-resize;
+}
+
+.lm-SplitPanel-handle:hover {
+  background-color: var(--jp-border-color1, rgba(255, 255, 255, 0.2));
+}
+
+.lm-SplitPanel-handle.lm-mod-hidden {
+  display: none !important;
+}
+
+/* Dark mode customizations */
+body.jp-mod-presentationMode .lm-TabBar {
+  background-color: var(--jp-layout-color1, #1e1e2f);
+  color: var(--jp-ui-font-color1, #ffffff);
+}
+
+/* App-specific overrides */
+#main-dock-panel {
+  width: 100%;
+  height: 100%;
+}
+
+#main-dock-panel > .lm-DockPanel {
+  width: 100%;
+  height: 100%;
+}
+
+#main-dock-panel > .lm-DockPanel .lm-TabBar-tab {
+  min-height: 32px;
+  font-size: 13px;
+}
+
+/* Ensure the panel takes up full height */
+.lm-DockPanel-widget {
+  min-height: 100%;
+}
+
+/* Add styles for chart tabs */
+.chart-tab {
+  padding: 8px;
+  height: 100%;
+  overflow: auto;
+  background-color: #0a0b14;
+}
+
+/* Add some responsive styling */
+@media (max-width: 768px) {
+  .lm-TabBar-tab {
+    padding: 6px 8px;
+  }
+  
+  .lm-TabBar-tabLabel {
+    max-width: 100px;
+  }
+} 
